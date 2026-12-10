@@ -318,6 +318,10 @@ form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 22px;
 .chk{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:14px;color:rgba(255,255,255,.75);align-items:start}
 .chk input{width:20px;height:20px;accent-color:var(--gold);margin:2px 0 0}
 .ok{grid-column:1/-1;display:none;padding:22px;border:1px solid var(--gold)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ferr{margin:12px 0 0;color:#f0b9a5;font-size:14px}.ferr:empty{display:none}
+.mdc .ferr{color:#a0533c}
+button[disabled]{opacity:.6;cursor:wait}
 .ok.show{display:block}
 .ok h3{font-size:28px;color:var(--gold);margin-bottom:8px}
 .ok p{margin:0;color:rgba(255,255,255,.8)}
@@ -338,6 +342,7 @@ form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 22px;
    </div>
   </div>
   <form class="f rv" id="form" novalidate>
+   <div class="hp" aria-hidden="true"><label>Web<input name="web" tabindex="-1" autocomplete="off"></label></div>
    <div class="fl"><label for="fn">Nombre y apellidos</label><input id="fn" name="nombre" autocomplete="name" required><span class="err"></span></div>
    <div class="fl"><label for="ft">Teléfono</label><input id="ft" name="telefono" type="tel" autocomplete="tel" required><span class="err"></span></div>
    <div class="fl"><label for="fe">Email</label><input id="fe" name="email" type="email" autocomplete="email" required><span class="err"></span></div>
@@ -346,9 +351,9 @@ form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 22px;
    <div class="fl"><label for="fb">Presupuesto orientativo</label><select id="fb" name="presupuesto"><option value="">Prefiero no indicarlo</option><option>Menos de 3.000 €</option><option>3.000 – 10.000 €</option><option>10.000 – 25.000 €</option><option>25.000 – 60.000 €</option><option>Más de 60.000 €</option></select></div>
    <div class="fl"><label for="fp">¿Cuándo te gustaría empezar?</label><select id="fp" name="plazo"><option>Lo antes posible</option><option>En 1 – 3 meses</option><option>En 3 – 6 meses</option><option>Sólo estoy valorando opciones</option></select></div>
    <div class="fl full"><label for="fd">Describe tu proyecto</label><textarea id="fd" name="descripcion" placeholder="Estancias, medidas aproximadas, estado actual, qué te gustaría conseguir…" required></textarea><span class="err"></span></div>
-   <div class="fl full"><label class="drop" for="ff"><input id="ff" type="file" accept="image/*" multiple><span id="fftxt">Añadir fotografías del espacio (opcional)</span><span class="thumbs" id="thumbs"></span></label></div>
+   <div class="fl full"><label class="drop" for="ff"><input id="ff" type="file" accept="image/*" multiple><span id="fftxt">Añadir fotografías del espacio (opcional, hasta 8)</span><span class="thumbs" id="thumbs"></span></label></div>
    <div class="fl full"><label class="chk"><input type="checkbox" id="fc" required><span>He leído y acepto la política de privacidad. Entiendo que ARKON facilita el contacto con profesionales y que la contratación se realiza directamente con ellos.</span></label><span class="err"></span></div>
-   <div class="fl full"><button class="btn" type="submit">Enviar solicitud</button></div>
+   <div class="fl full"><button class="btn" type="submit">Enviar solicitud</button><p class="ferr" role="alert"></p></div>
    <div class="ok" id="ok" role="status"><h3>Solicitud recibida.</h3><p>Gracias. Revisaremos tu proyecto y nos pondremos en contacto contigo para continuar.</p></div>
   </form>
  </div>
@@ -365,8 +370,8 @@ form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 22px;
 .ft a{text-decoration:none}.ft a:hover{color:var(--gold)}
 .ftb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:24px;font-size:13px}
 .ftb p{margin:0;max-width:640px}
-.ftb button{background:none;border:0;color:rgba(255,255,255,.55);font:13px Manrope,sans-serif;cursor:pointer;min-height:44px;padding:0}
-.ftb button:hover{color:var(--gold)}
+.ftb .adm{color:rgba(255,255,255,.55);display:inline-flex;align-items:center;min-height:44px}
+.ftb .adm:hover{color:var(--gold)}
 @media(max-width:760px){.ftg{grid-template-columns:1fr 1fr}.ftg>div:first-child{grid-column:1/-1}}
 </style>
 <footer class="ft">
@@ -376,11 +381,11 @@ form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 22px;
    <div><h4>Navegación</h4><ul><li><a href="#servicios">Servicios</a></li><li><a href="#proceso">Cómo trabajamos</a></li><li><a href="#profesionales">Profesionales</a></li><li><a href="#proyectos">Proyectos</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
    <div><h4>Legal</h4><ul><li><a href="#contacto">Aviso legal</a></li><li><a href="#contacto">Política de privacidad</a></li><li><a href="#contacto">Política de cookies</a></li></ul></div>
   </div>
-  <div class="ftb"><p>© <span id="yr"></span> ARKON Construcciones · Reformas y soluciones para tu hogar. ARKON actúa como intermediario comercial y no ejecuta obras; los trabajos se contratan directamente con el profesional o empresa seleccionada.</p><button id="openAdmin" type="button">Acceso administración</button></div>
+  <div class="ftb"><p>© <span id="yr"></span> ARKON Construcciones · Reformas y soluciones para tu hogar. ARKON actúa como intermediario comercial y no ejecuta obras; los trabajos se contratan directamente con el profesional o empresa seleccionada.</p><a class="adm" href="admin.html">Acceso administración</a></div>
  </div>
 </footer>
 
-<!-- ===== MODALES: profesionales y administración ===== -->
+<!-- ===== MODAL: candidatura de profesionales ===== -->
 <style>
 .md{position:fixed;inset:0;z-index:90;background:rgba(10,19,34,.7);display:none;align-items:flex-start;justify-content:center;padding:clamp(12px,5vh,60px) 12px;overflow-y:auto}
 .md.open{display:flex}
@@ -393,210 +398,26 @@ form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 22px;
 .mdc form.f{background:none;padding:0;border:0;margin-top:22px}
 .mdc .ok{border-color:var(--gold)}.mdc .ok p{color:#3a465a}
 .mdc .chk{color:#3a465a}
-.tabs{display:flex;gap:6px;margin:22px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.tabs button{min-height:44px;padding:0 16px;border:0;background:none;font:600 14px Manrope,sans-serif;color:var(--grey);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
-.tabs button[aria-selected=true]{color:var(--navy);border-color:var(--gold)}
-.cat{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.cat b{font-weight:600}.cat small{display:block;color:var(--grey);font-size:13px}
-.sw{position:relative;width:52px;height:30px;flex:none}
-.sw input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;z-index:1}
-.sw i{position:absolute;inset:0;background:#cfd2d8;transition:background .3s}
-.sw i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;background:#fff;transition:transform .3s}
-.sw input:checked+i{background:var(--navy)}.sw input:checked+i::after{transform:translateX(22px);background:var(--gold)}
-.sw input:focus-visible+i{outline:2px solid var(--gold);outline-offset:2px}
-.row{padding:16px 0;border-bottom:1px solid var(--line);font-size:14.5px}
-.row header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.row p{margin:6px 0 0;color:#3a465a}
-.row button{background:none;border:0;color:#a0533c;cursor:pointer;font:13px Manrope,sans-serif;min-height:36px}
-.empty{color:var(--grey);padding:22px 0}
-.pin{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
-.pin .fl{flex:1}
-.hint{font-size:13px;color:var(--grey);margin-top:14px}
 </style>
 <div class="md" id="proMd" role="dialog" aria-modal="true" aria-labelledby="proT"><div class="mdc">
  <button class="x" data-close aria-label="Cerrar">×</button>
  <div class="kick">Red de colaboradores</div><h2 id="proT">Únete a la red ARKON</h2>
  <p style="color:#3a465a">Déjanos tus datos y te contactaremos para conocer tu empresa y tu forma de trabajar.</p>
  <form class="f" id="proForm" novalidate>
+  <div class="hp" aria-hidden="true"><label>Web<input name="web" tabindex="-1" autocomplete="off"></label></div>
   <div class="fl"><label for="pn">Nombre o empresa</label><input id="pn" required><span class="err"></span></div>
   <div class="fl"><label for="pt">Teléfono</label><input id="pt" type="tel" required><span class="err"></span></div>
   <div class="fl"><label for="pe">Email</label><input id="pe" type="email" required><span class="err"></span></div>
   <div class="fl"><label for="pz">Zona de trabajo</label><input id="pz" required><span class="err"></span></div>
   <div class="fl full"><label for="ps">Especialidad principal</label><select id="ps" required></select><span class="err"></span></div>
   <div class="fl full"><label for="pd">Experiencia y equipo (opcional)</label><textarea id="pd" placeholder="Años de actividad, tamaño del equipo, tipo de trabajos que realizas…"></textarea></div>
-  <div class="fl full"><button class="btn dark" type="submit">Enviar candidatura</button></div>
+  <div class="fl full"><button class="btn dark" type="submit">Enviar candidatura</button><p class="ferr" role="alert"></p></div>
   <div class="ok" id="proOk" role="status"><h3>Candidatura recibida.</h3><p>Gracias por tu interés. Te contactaremos para conocerte mejor.</p></div>
  </form>
 </div></div>
 
-<div class="md" id="admMd" role="dialog" aria-modal="true" aria-labelledby="admT"><div class="mdc">
- <button class="x" data-close aria-label="Cerrar">×</button>
- <div class="kick">Panel de administración</div><h2 id="admT">ARKON · Gestión</h2>
- <div id="admLock">
-  <p style="color:#3a465a">Introduce el código de acceso. Código de demostración: <b>arkon</b></p>
-  <form class="pin" id="pinForm"><div class="fl"><label for="pinIn">Código</label><input id="pinIn" type="password" autocomplete="off"><span class="err"></span></div><button class="btn dark" type="submit">Entrar</button></form>
- </div>
- <div id="admBody" hidden>
-  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="cats">Categorías</button><button role="tab" aria-selected="false" data-tab="leads">Solicitudes <span id="nL"></span></button><button role="tab" aria-selected="false" data-tab="pros">Profesionales <span id="nP"></span></button></div>
-  <div data-pane="cats"><p style="color:#3a465a;margin:0 0 6px">Activa una especialidad cuando la red de colaboradores esté preparada. Se mostrará al instante en Servicios y en los formularios.</p><div id="catList"></div></div>
-  <div data-pane="leads" hidden><div id="leadList"></div></div>
-  <div data-pane="pros" hidden><div id="proList"></div></div>
-  <p class="hint">Versión de demostración: los cambios y solicitudes se guardan en este navegador. En producción, este panel se conecta a la base de datos del servidor.</p>
- </div>
-</div></div>
-
-<script>
-{
-const IMG = n => 'img/' + n;
-const ART = {
- kitchen:'<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#101E35"/><g fill="none" stroke="#C4A46A" stroke-width="1.2"><path d="M40 210h320M60 210v-70h280v70M60 160h280M100 140v-60h70v60M230 140V70M230 70h80v70M260 90h20"/><path d="M180 40c0 18 40 18 40 0M200 22v18"/><circle cx="135" cy="185" r="6"/><circle cx="270" cy="185" r="6"/><path d="M200 140v70" opacity=".5"/></g><g stroke="#C4A46A" stroke-width=".5" opacity=".25"><path d="M0 230h400M30 0v250M370 0v250"/></g></svg>',
- floor:'<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#192B46"/><g fill="none" stroke="#C4A46A" stroke-width="1"><path d="M0 250L140 120h120l140 130M70 185h260M105 152h190M200 120v130M150 120l-60 130M250 120l60 130"/></g></svg>',
- facade:'<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#101E35"/><g fill="none" stroke="#C4A46A" stroke-width="1.1"><path d="M70 220V100l130-60 130 60v120M50 220h300M110 120h40v40h-40zM250 120h40v40h-40zM175 220v-60h50v60"/></g></svg>'
-};
-const CATS = [
- {id:'banos',t:'Baños y cocinas',d:'Reformas y renovaciones de los espacios esenciales del hogar: distribución, revestimientos, mobiliario y equipamiento.',img:null,art:'kitchen',on:true,base:true},
- {id:'pintura',t:'Pintura y decoración',d:'Renovación de paredes, techos, acabados y espacios interiores para cambiar la percepción de toda la vivienda.',img:'pintura.jpg',on:true,base:true},
- {id:'parciales',t:'Reformas parciales',d:'Renovación de estancias, redistribución de espacios, carpintería y mejoras específicas sin intervenir toda la casa.',img:'parciales.jpg',on:true,base:true},
- {id:'integrales',t:'Reformas integrales',d:'Proyectos de renovación completa de viviendas y espacios, coordinados por profesionales con capacidad para abordarlos.',img:'hero.jpg',on:true,base:true},
- {id:'suelos',t:'Suelos y alicatados',d:'Pavimentos, revestimientos cerámicos, tarima y alicatados para interiores y zonas húmedas.',img:null,art:'floor',on:false},
- {id:'pladur',t:'Pladur y falsos techos',d:'Tabiquería seca, trasdosados, falsos techos e integración de iluminación.',img:'pladur.jpg',on:false},
- {id:'instal',t:'Electricidad y fontanería',d:'Renovación de instalaciones eléctricas y de fontanería, puntos de luz, cuadros y tomas de agua.',img:'electricidad.jpg',on:false},
- {id:'fachadas',t:'Fachadas y tejados',d:'Rehabilitación de fachadas, cubiertas, impermeabilizaciones y elementos exteriores.',img:null,art:'facade',on:false}
-];
-const GAL = [
- {s:'hero.jpg',t:'Salón comedor abierto',c:'Acabados',k:'w t'},
- {s:'parciales.jpg',t:'Renovación de carpintería',c:'En proceso',k:'t'},
- {s:'pintura.jpg',t:'Acabado de paredes',c:'Pintura',k:''},
- {s:'spray.jpg',t:'Pintura de estancias',c:'Pintura',k:''},
- {s:'ventana.jpg',t:'Sustitución de ventanas',c:'En proceso',k:'w'},
- {s:'pladur.jpg',t:'Preparación de superficies',c:'Pintura',k:''},
- {s:'electricidad.jpg',t:'Revisión de instalaciones',c:'En proceso',k:''}
-];
-const store = {
- get(k,d){try{const v=localStorage.getItem('arkon_'+k);return v?JSON.parse(v):d}catch(e){return d}},
- set(k,v){try{localStorage.setItem('arkon_'+k,JSON.stringify(v))}catch(e){}}
-};
-const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-let state = store.get('cats', null);
-const isOn = c => state && c.id in state ? state[c.id] : c.on;
-const active = () => CATS.filter(isOn);
-
-/* Servicios */
-function renderServices(){
- $('#svgrid').innerHTML = active().map(c => `<article class="svc rv in${c.base?'':' new'}">
-  <div class="ph">${c.img?`<img src="${IMG(c.img)}" alt="${esc(c.t)}" loading="lazy">`:ART[c.art]}</div>
-  <div class="bd"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p><button class="lk" type="button" data-svc="${c.id}">Solicitar asesoramiento <span>→</span></button></div></article>`).join('');
- const opts = '<option value="">Selecciona una opción</option>' + active().map(c=>`<option value="${c.id}">${esc(c.t)}</option>`).join('') + '<option value="otro">Otro / no lo tengo claro</option>';
- $('#fs').innerHTML = opts; $('#ps').innerHTML = opts;
-}
-document.addEventListener('click', e => {
- const b = e.target.closest('[data-svc]'); if(!b) return;
- $('#fs').value = b.dataset.svc; $('#contacto').scrollIntoView({behavior:'smooth'}); setTimeout(()=>$('#fn').focus({preventScroll:true}),700);
-});
-
-/* Header */
-const hd = $('#hd');
-const onScroll = () => hd.classList.toggle('solid', scrollY > 40 || document.body.classList.contains('menu-open'));
-addEventListener('scroll', onScroll, {passive:true}); onScroll();
-$('#burger').addEventListener('click', () => { const o = document.body.classList.toggle('menu-open'); $('#burger').setAttribute('aria-expanded', o); onScroll(); });
-$$('#mnav a').forEach(a => a.addEventListener('click', () => { document.body.classList.remove('menu-open'); $('#burger').setAttribute('aria-expanded', false); onScroll(); }));
-const secs = ['inicio','servicios','proceso','profesionales','proyectos','contacto'].map(id=>document.getElementById(id));
-const navObs = new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting) $$('.nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#'+en.target.id)); }), {rootMargin:'-45% 0px -50% 0px'});
-secs.forEach(s => navObs.observe(s));
-
-/* Reveal */
-const rvObs = new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); rvObs.unobserve(en.target); } }), {threshold:.14});
-$$('.rv').forEach((el,i) => { if(el.classList.contains('step')) el.style.transitionDelay = (i%3)*120+'ms'; rvObs.observe(el); });
-
-/* Galería + lightbox */
-const cats = ['Todas', ...new Set(GAL.map(g=>g.c))];
-$('#flt').innerHTML = cats.map((c,i)=>`<button type="button" aria-pressed="${i===0}">${c}</button>`).join('');
-$('#gal').innerHTML = GAL.map((g,i)=>`<figure class="${g.k}" tabindex="0" data-i="${i}" data-c="${g.c}"><img src="${IMG(g.s)}" alt="${esc(g.t)}" loading="lazy"><figcaption><b>${esc(g.t)}</b>${esc(g.c)}</figcaption></figure>`).join('');
-$('#flt').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return;
- $$('#flt button').forEach(x=>x.setAttribute('aria-pressed', x===b));
- $$('#gal figure').forEach(f => f.classList.toggle('hide', b.textContent!=='Todas' && f.dataset.c!==b.textContent)); });
-const lb = $('#lb'); let li = 0;
-const vis = () => $$('#gal figure:not(.hide)').map(f=>+f.dataset.i);
-const show = i => { li = i; const g = GAL[i]; lb.querySelector('img').src = IMG(g.s); lb.querySelector('img').alt = g.t; lb.querySelector('p').textContent = g.t; };
-const step = d => { const v = vis(); show(v[(v.indexOf(li)+d+v.length)%v.length]); };
-$('#gal').addEventListener('click', e => { const f=e.target.closest('figure'); if(f){ show(+f.dataset.i); lb.classList.add('open'); lb.querySelector('.x').focus(); } });
-$('#gal').addEventListener('keydown', e => { if(e.key==='Enter' && e.target.matches('figure')) e.target.click(); });
-lb.addEventListener('click', e => { if(e.target===lb || e.target.closest('.x')) lb.classList.remove('open'); else if(e.target.closest('.pv')) step(-1); else if(e.target.closest('.nx')) step(1); });
-
-/* Validación genérica */
-function validate(form){
- let ok = true;
- form.querySelectorAll('[required]').forEach(el => {
-  const fl = el.closest('.fl'), err = fl.querySelector('.err'); let m = '';
-  if(el.type==='checkbox'){ if(!el.checked) m='Necesitamos tu conformidad para continuar.'; }
-  else if(!el.value.trim()) m='Este campo es obligatorio.';
-  else if(el.type==='email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value)) m='Revisa el formato del email.';
-  else if(el.type==='tel' && el.value.replace(/\D/g,'').length<9) m='Introduce un teléfono válido.';
-  fl.classList.toggle('bad', !!m); if(err) err.textContent = m; if(m && ok){ ok=false; el.focus(); }
- });
- return ok;
-}
-const today = () => { const d=new Date(); return d.toLocaleDateString('es-ES')+' '+d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}); };
-const catName = id => (CATS.find(c=>c.id===id)||{t:'Otro'}).t;
-
-/* Fotos */
-let photos = 0;
-$('#ff').addEventListener('change', e => {
- const fs = [...e.target.files].slice(0,8); photos = fs.length;
- $('#fftxt').textContent = fs.length ? fs.length + (fs.length>1?' fotografías añadidas':' fotografía añadida') : 'Añadir fotografías del espacio (opcional)';
- const th = $('#thumbs'); th.textContent = '';
- fs.forEach(f => { const im = document.createElement('img'); im.alt=''; im.src = URL.createObjectURL(f); th.appendChild(im); });
-});
-
-$('#form').addEventListener('submit', e => {
- e.preventDefault(); const f = e.target; if(!validate(f)) return;
- const v = Object.fromEntries(new FormData(f));
- const leads = store.get('leads', []); leads.unshift({...v, servicio:catName(v.servicio), fotos:photos, fecha:today()}); store.set('leads', leads);
- f.reset(); photos = 0; $('#thumbs').textContent=''; $('#fftxt').textContent='Añadir fotografías del espacio (opcional)';
- $('#ok').classList.add('show'); $('#ok').scrollIntoView({behavior:'smooth',block:'center'}); renderAdmin();
-});
-$('#proForm').addEventListener('submit', e => {
- e.preventDefault(); const f = e.target; if(!validate(f)) return;
- const pros = store.get('pros', []);
- pros.unshift({nombre:$('#pn').value, telefono:$('#pt').value, email:$('#pe').value, zona:$('#pz').value, esp:catName($('#ps').value), exp:$('#pd').value, fecha:today()});
- store.set('pros', pros); f.reset(); $('#proOk').classList.add('show'); renderAdmin();
-});
-['#form','#proForm'].forEach(s => $(s).addEventListener('input', e => { const fl=e.target.closest('.fl'); if(fl&&fl.classList.contains('bad')){ fl.classList.remove('bad'); const er=fl.querySelector('.err'); if(er) er.textContent=''; } }));
-
-/* Modales */
-const openMd = id => { const m=$(id); m.classList.add('open'); document.body.style.overflow='hidden'; setTimeout(()=>{ const t=m.querySelector('input:not([type=checkbox]),button.btn'); t&&t.focus(); },60); };
-const closeMd = m => { m.classList.remove('open'); document.body.style.overflow=''; };
-$('#openPro').addEventListener('click', () => { $('#proOk').classList.remove('show'); openMd('#proMd'); });
-$('#openAdmin').addEventListener('click', () => openMd('#admMd'));
-$$('.md').forEach(m => m.addEventListener('click', e => { if(e.target===m || e.target.closest('[data-close]')) closeMd(m); }));
-addEventListener('keydown', e => {
- if(e.key==='Escape'){ $$('.md.open').forEach(closeMd); lb.classList.remove('open'); document.body.classList.remove('menu-open'); onScroll(); }
- if(lb.classList.contains('open')){ if(e.key==='ArrowLeft') step(-1); if(e.key==='ArrowRight') step(1); }
-});
-
-/* Administración */
-$('#pinForm').addEventListener('submit', e => { e.preventDefault();
- if($('#pinIn').value.trim().toLowerCase()==='arkon'){ $('#admLock').hidden=true; $('#admBody').hidden=false; renderAdmin(); }
- else { const fl=$('#pinIn').closest('.fl'); fl.classList.add('bad'); fl.querySelector('.err').textContent='Código incorrecto.'; } });
-$$('.tabs button').forEach(b => b.addEventListener('click', () => {
- $$('.tabs button').forEach(x=>x.setAttribute('aria-selected', x===b));
- $$('[data-pane]').forEach(p => p.hidden = p.dataset.pane!==b.dataset.tab); }));
-function renderAdmin(){
- $('#catList').innerHTML = CATS.map(c => `<div class="cat"><div><b>${esc(c.t)}</b><small>${c.base?'Categoría de lanzamiento':'Categoría adicional'} · ${isOn(c)?'Visible en la web':'Oculta'}</small></div><label class="sw"><input type="checkbox" data-cat="${c.id}" ${isOn(c)?'checked':''} aria-label="Mostrar ${esc(c.t)}"><i></i></label></div>`).join('');
- const leads = store.get('leads', []), pros = store.get('pros', []);
- $('#nL').textContent = leads.length ? '('+leads.length+')' : ''; $('#nP').textContent = pros.length ? '('+pros.length+')' : '';
- $('#leadList').innerHTML = leads.length ? leads.map((l,i)=>`<div class="row"><header><b>${esc(l.nombre)} · ${esc(l.servicio)}</b><span>${esc(l.fecha)}</span></header><p>${esc(l.telefono)} · ${esc(l.email)} · ${esc(l.ubicacion)}</p><p>Presupuesto: ${esc(l.presupuesto||'No indicado')} · Inicio: ${esc(l.plazo)} · Fotos: ${esc(l.fotos)}</p><p>${esc(l.descripcion)}</p><button type="button" data-del="leads" data-i="${i}">Eliminar</button></div>`).join('') : '<p class="empty">Aún no hay solicitudes de clientes.</p>';
- $('#proList').innerHTML = pros.length ? pros.map((p,i)=>`<div class="row"><header><b>${esc(p.nombre)} · ${esc(p.esp)}</b><span>${esc(p.fecha)}</span></header><p>${esc(p.telefono)} · ${esc(p.email)} · ${esc(p.zona)}</p>${p.exp?`<p>${esc(p.exp)}</p>`:''}<button type="button" data-del="pros" data-i="${i}">Eliminar</button></div>`).join('') : '<p class="empty">Aún no hay candidaturas de profesionales.</p>';
-}
-$('#admMd').addEventListener('change', e => { const c = e.target.dataset.cat; if(!c) return;
- state = state || {}; state[c] = e.target.checked; store.set('cats', state); renderServices(); renderAdmin(); });
-$('#admMd').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if(!b) return;
- const k=b.dataset.del, arr=store.get(k,[]); arr.splice(+b.dataset.i,1); store.set(k,arr); renderAdmin(); });
-
-$('#yr').textContent = new Date().getFullYear();
-renderServices();
-}
-</script>
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="js/web.js"></script>
 </body>
 </html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel ARKON</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#101E35;--navy2:#192B46;--gold:#C4A46A;--gold-d:#a8884f;--ivory:#F4F3EF;--grey:#858B95;--line:rgba(16,30,53,.13);--red:#a0533c;--green:#3f7a5a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ivory);color:var(--navy);font:15px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;margin:0;line-height:1.1}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--navy);background:var(--navy);color:#fff;font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn.line{background:transparent;color:var(--navy);border-color:var(--line)}
+.btn.line:hover{border-color:var(--gold)}
+.btn.sm{min-height:38px;padding:0 12px;font-size:12px}
+.btn.red{background:transparent;color:var(--red);border-color:rgba(160,83,60,.4)}
+.btn[disabled]{opacity:.55;cursor:wait}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.fld label{font-size:13px;font-weight:600}
+.in{border:1px solid var(--line);background:#fff;padding:11px 12px;font-size:16px;min-height:46px;border-radius:0;width:100%}
+.in:focus{outline:0;border-color:var(--gold)}
+.msg{font-size:14px;margin:10px 0 0;color:var(--red)}.msg.ok{color:var(--green)}.msg:empty{display:none}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.brand img{height:38px}.brand b{font:400 21px/1 Marcellus,serif;letter-spacing:.2em;display:block}.brand small{display:block;font-size:9px;letter-spacing:.34em;color:var(--gold);margin-top:4px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== Acceso ===== -->
+<style>
+.auth{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.auth .side{background:var(--navy) url(img/hero.jpg) center/cover;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:40px;color:#fff}
+.auth .side::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(16,30,53,.92),rgba(16,30,53,.6))}
+.auth .side>*{position:relative}
+.auth .side h1{font-size:clamp(34px,4vw,48px);max-width:12ch}
+.auth .side p{color:rgba(255,255,255,.7);margin:14px 0 0;max-width:40ch}
+.auth .box{display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.auth form{width:min(380px,100%)}
+.auth h2{font-size:34px;margin-bottom:6px}
+.auth .sub{color:var(--grey);margin:0 0 26px}
+.link{background:none;border:0;padding:8px 0;color:var(--navy);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px;cursor:pointer;font-size:14px;min-height:40px}
+@media(max-width:800px){.auth{grid-template-columns:1fr}.auth .side{min-height:220px;padding:28px 20px}}
+</style>
+<section class="auth" id="vAuth">
+ <div class="side">
+  <a class="brand" href="index.html"><img src="img/logo.png" alt=""><span><b>ARKON</b><small>CONSTRUCCIONES</small></span></a>
+  <div><h1>Panel de gestión</h1><p>Solicitudes de clientes, candidaturas de profesionales y servicios visibles en la web.</p></div>
+ </div>
+ <div class="box">
+  <form id="fLogin" novalidate>
+   <h2>Entrar</h2><p class="sub">Acceso privado para el equipo de ARKON.</p>
+   <div class="fld"><label for="lE">Email</label><input class="in" id="lE" type="email" autocomplete="username" required></div>
+   <div class="fld"><label for="lP">Contraseña</label><input class="in" id="lP" type="password" autocomplete="current-password" required></div>
+   <button class="btn gold" type="submit" style="width:100%">Entrar</button>
+   <p class="msg" id="lMsg" role="alert"></p>
+   <button class="link" type="button" id="bForgot">He olvidado mi contraseña</button>
+  </form>
+  <form id="fNew" novalidate hidden>
+   <h2>Nueva contraseña</h2><p class="sub">Elige una contraseña de al menos 8 caracteres.</p>
+   <div class="fld"><label for="nP">Nueva contraseña</label><input class="in" id="nP" type="password" autocomplete="new-password" minlength="8" required></div>
+   <button class="btn gold" type="submit" style="width:100%">Guardar contraseña</button>
+   <p class="msg" id="nMsg" role="alert"></p>
+  </form>
+ </div>
+</section>
+
+<!-- ===== Panel ===== -->
+<style>
+.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(196,164,106,.3)}
+.top .in-w{max-width:1240px;margin:0 auto;padding:12px max(4vw,16px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.top .who{margin-left:auto;font-size:13px;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+@media(max-width:600px){.top .who span{display:none}}
+.top .who .btn{border-color:rgba(255,255,255,.35);background:transparent}
+.tabs{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px);display:flex;gap:4px;overflow-x:auto}
+.tabs button{flex:none;background:none;border:0;border-bottom:2px solid transparent;color:rgba(255,255,255,.65);padding:12px 14px;min-height:46px;cursor:pointer;font-weight:600;font-size:14px}
+.tabs button[aria-selected=true]{color:#fff;border-color:var(--gold)}
+.tabs .n{display:inline-block;min-width:20px;padding:1px 6px;margin-left:6px;background:var(--gold);color:var(--navy);font-size:11px;text-align:center}
+.tabs .n:empty{display:none}
+main{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 80px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
+.bar h2{font-size:34px;margin-right:auto}
+.bar .in{width:auto;min-width:200px;flex:0 1 260px}
+.bar select.in{flex:0 0 auto}
+.empty{padding:40px 0;color:var(--grey);text-align:center}
+.notice{background:#fff;border-left:3px solid var(--gold);padding:16px 18px;margin-bottom:20px}
+</style>
+<div id="vApp" hidden>
+ <header class="top">
+  <div class="in-w">
+   <a class="brand" href="index.html" title="Ver la web"><img src="img/logo.png" alt=""><span><b>ARKON</b><small>PANEL</small></span></a>
+   <div class="who"><span id="uMail"></span><button class="btn sm" id="bReload" type="button">Actualizar</button><button class="btn sm" id="bOut" type="button">Salir</button></div>
+  </div>
+  <nav class="tabs" role="tablist">
+   <button role="tab" aria-selected="true" data-t="sol">Solicitudes<span class="n" id="nSol"></span></button>
+   <button role="tab" aria-selected="false" data-t="pro">Profesionales<span class="n" id="nPro"></span></button>
+   <button role="tab" aria-selected="false" data-t="cat">Servicios</button>
+  </nav>
+ </header>
+ <main>
+  <p class="notice" id="appMsg" hidden></p>
+
+  <!-- Solicitudes -->
+  <style>
+  .card{background:#fff;border:1px solid var(--line);margin-bottom:12px}
+  .card>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px 18px}
+  .card>summary::-webkit-details-marker{display:none}
+  .card>summary b{font-weight:700;display:block}
+  .card>summary small{color:var(--grey);font-size:13px}
+  .card[open]>summary{border-bottom:1px solid var(--line)}
+  .pill{font-size:12px;font-weight:700;padding:4px 10px;white-space:nowrap;border:1px solid currentColor}
+  .st-nueva,.st-en_revision{color:#9a7432;background:#fbf5ea}
+  .st-en_contacto{color:#2f5d8a;background:#eef4fa}
+  .st-derivada,.st-colaborador{color:var(--green);background:#eef6f1}
+  .st-cerrada{color:#555;background:#f1f1f1}
+  .st-descartada,.st-descartado{color:var(--red);background:#faf0ec}
+  .body{padding:18px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+  dl{margin:0;display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 14px}
+  dt{color:var(--grey);font-size:13px}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+  .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .ph{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .ph a{display:block;width:92px;height:92px;background:var(--ivory)}
+  .ph img{width:100%;height:100%;object-fit:cover}
+  .side h4{margin:0 0 6px;font-size:13px}
+  .side textarea{min-height:120px;resize:vertical}
+  .conf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+  @media(max-width:760px){.card>summary{grid-template-columns:minmax(0,1fr) auto}.card>summary .mid{display:none}.body{grid-template-columns:1fr}dl{grid-template-columns:96px minmax(0,1fr)}}
+  </style>
+  <section data-p="sol">
+   <div class="bar">
+    <h2>Solicitudes</h2>
+    <input class="in" id="qSol" type="search" placeholder="Buscar nombre, zona, teléfono…" aria-label="Buscar solicitudes">
+    <select class="in" id="fSol" aria-label="Filtrar por estado"><option value="">Todos los estados</option></select>
+    <button class="btn line sm" id="bCsv" type="button">Exportar CSV</button>
+   </div>
+   <div id="lSol"></div>
+  </section>
+
+  <section data-p="pro" hidden>
+   <div class="bar">
+    <h2>Profesionales</h2>
+    <input class="in" id="qPro" type="search" placeholder="Buscar nombre, zona, especialidad…" aria-label="Buscar profesionales">
+    <select class="in" id="fPro" aria-label="Filtrar por estado"><option value="">Todos los estados</option></select>
+   </div>
+   <div id="lPro"></div>
+  </section>
+
+  <!-- Servicios -->
+  <style>
+  .cat{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);padding:14px 16px;margin-bottom:10px}
+  .cat b{display:block}.cat small{color:var(--grey);font-size:13px}
+  .ord{display:flex;flex-direction:column;gap:2px}
+  .ord button{width:36px;height:30px;border:1px solid var(--line);background:none;cursor:pointer;line-height:1}
+  .ord button:disabled{opacity:.3;cursor:default}
+  .sw{position:relative;width:54px;height:30px;flex:none}
+  .sw input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;z-index:1}
+  .sw i{position:absolute;inset:0;background:#cfd2d8;transition:background .25s}
+  .sw i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;background:#fff;transition:transform .25s}
+  .sw input:checked+i{background:var(--navy)}.sw input:checked+i::after{transform:translateX(24px);background:var(--gold)}
+  .sw input:focus-visible+i{outline:2px solid var(--gold);outline-offset:2px}
+  </style>
+  <section data-p="cat" hidden>
+   <div class="bar"><h2>Servicios visibles en la web</h2></div>
+   <p style="color:var(--grey);margin:-6px 0 20px;max-width:640px">Activa una especialidad cuando tengas profesionales preparados para atenderla. El cambio se ve en la web al instante, en la sección de servicios y en los formularios.</p>
+   <div id="lCat"></div>
+  </section>
+ </main>
+</div>
+
+<!-- Visor de fotos -->
+<style>
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,19,34,.94);display:none;align-items:center;justify-content:center;padding:56px 12px}
+.lb.open{display:flex}.lb img{max-width:100%;max-height:86vh}
+.lb button{position:absolute;top:12px;right:12px;width:46px;height:46px;border:1px solid rgba(196,164,106,.6);background:none;color:#fff;font-size:22px;cursor:pointer}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fotografía"><button type="button" aria-label="Cerrar">×</button><img alt=""></div>
+
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
