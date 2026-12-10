@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARKON Construcciones</title>
+<meta name="description" content="ARKON Construcciones · Reformas y soluciones para tu hogar. Conectamos tus proyectos con los profesionales adecuados.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Marcellus&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sereno, exacto, de estudio de arquitectura — pocas palabras, mucho aire.
+   IDEA: la web se comporta como un dossier de arquitectura: planos, cotas finas, láminas fotográficas.
+   PICTURE: interiores reales a sangre, con líneas doradas de cota que enmarcan cada lámina.
+   COLOUR+TYPE: azul marino protagonista, marfil de fondo, dorado sólo en trazo y detalle. Cormorant Garamond + Manrope; Marcellus para la marca.
+   LAYOUT: bandas a ancho completo, columnas editoriales asimétricas, ritmo marfil / marino. */
+:root{color-scheme:light;--navy:#101E35;--navy2:#192B46;--gold:#C4A46A;--gold-d:#a8884f;--white:#fff;--ivory:#F4F3EF;--grey:#858B95;--ink:#101E35;--line:rgba(16,30,53,.14)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.4vw,52px)}
+p{margin:0 0 1em}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(72px,9vw,128px) 0}
+.kick{display:flex;align-items:center;gap:14px;color:var(--gold-d);font-size:14px;font-weight:600;margin-bottom:22px}
+.kick::before{content:"";width:42px;height:1px;background:var(--gold)}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 26px;font:600 13px/1 Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid var(--gold);background:var(--gold);color:var(--navy);cursor:pointer;overflow:hidden;transition:color .35s,background .35s,border-color .35s}
+.btn::after{content:"";width:18px;height:1px;background:currentColor;transition:width .35s}
+.btn:hover::after{width:30px}
+.btn:hover{background:#d2b47c}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.dark:hover{background:var(--navy2)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<style>
+.hd{position:fixed;inset:0 0 auto;z-index:50;transition:background .45s,box-shadow .45s,padding .45s;padding:18px 0}
+.hd.solid{background:var(--navy);box-shadow:0 1px 0 rgba(196,164,106,.25);padding:8px 0}
+.hd .wrap{display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;margin-right:auto}
+.brand img{height:44px;width:auto}
+.brand b{display:block;font:400 25px/1 Marcellus,serif;letter-spacing:.2em}
+.brand small{display:block;font-size:9.5px;letter-spacing:.38em;color:var(--gold);margin-top:5px}
+.nav{display:flex;gap:26px}
+.nav a{color:rgba(255,255,255,.82);text-decoration:none;font-size:14px;font-weight:500;position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold);transition:right .35s}
+.nav a:hover,.nav a.on{color:#fff}.nav a:hover::after,.nav a.on::after{right:0}
+.hd .btn{min-height:44px;padding:0 18px;font-size:12px}
+.burger{display:none;width:46px;height:46px;border:1px solid rgba(255,255,255,.35);background:none;cursor:pointer;position:relative}
+.burger span{position:absolute;left:12px;right:12px;height:1px;background:#fff;transition:transform .35s,opacity .35s}
+.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:23px}.burger span:nth-child(3){top:29px}
+.menu-open .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}.menu-open .burger span:nth-child(2){opacity:0}.menu-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:40;background:var(--navy);display:flex;flex-direction:column;justify-content:center;padding:90px max(8vw,24px) 40px;gap:4px;clip-path:inset(0 0 100% 0);transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
+.menu-open .mnav{clip-path:inset(0)}
+.mnav a{font:500 clamp(30px,8vw,42px)/1.25 "Cormorant Garamond",serif;color:#fff;text-decoration:none;border-bottom:1px solid rgba(196,164,106,.18);padding:8px 0}
+.mnav .btn{margin-top:28px;align-self:flex-start}
+@media(max-width:1080px){.nav,.hd .wrap>.btn{display:none}.burger{display:block}}
+</style>
+<header class="hd" id="hd">
+ <div class="wrap">
+  <a class="brand" href="#inicio" aria-label="ARKON Construcciones, inicio"><img src="img/logo.png" alt=""><span><b>ARKON</b><small>CONSTRUCCIONES</small></span></a>
+  <nav class="nav" aria-label="Principal">
+   <a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajamos</a><a href="#profesionales">Profesionales</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a>
+  </nav>
+  <a class="btn" href="#contacto">Solicitar asesoramiento</a>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+ </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Menú móvil">
+ <a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajamos</a><a href="#profesionales">Profesionales</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a>
+ <a class="btn" href="#contacto">Solicitar asesoramiento</a>
+</nav>
+
+<!-- ===== HERO ===== -->
+<style>
+.hero{position:relative;min-height:max(640px,100svh);display:flex;align-items:flex-end;color:#fff;background:var(--navy);overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:kb 14s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(16,30,53,.9) 0%,rgba(16,30,53,.62) 48%,rgba(16,30,53,.22) 100%),linear-gradient(0deg,rgba(16,30,53,.75),transparent 45%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(56px,9vh,110px);padding-top:130px}
+.hero h1{font-size:clamp(42px,6.4vw,84px);max-width:13ch;font-weight:500}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero .lead{max-width:540px;font-size:clamp(16px,1.4vw,18px);color:rgba(255,255,255,.85);margin:28px 0 36px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.hero .tag{display:flex;align-items:center;gap:16px;margin-top:48px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:rgba(255,255,255,.78)}
+.hero .tag::before{content:"";width:56px;height:1px;background:var(--gold)}
+.frame{position:absolute;z-index:2;right:max(5vw,18px);top:120px;bottom:clamp(56px,9vh,110px);width:1px;background:linear-gradient(var(--gold),transparent)}
+.frame::after{content:"";position:absolute;top:0;right:0;width:90px;height:1px;background:var(--gold)}
+.scroll-cue{position:absolute;z-index:2;left:50%;bottom:22px;width:1px;height:44px;background:rgba(255,255,255,.25);overflow:hidden}
+.scroll-cue::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--gold);animation:cue 2.4s infinite}
+@keyframes cue{to{top:100%}}
+@media(max-width:700px){.frame{display:none}.hero::before{background:linear-gradient(0deg,rgba(16,30,53,.95) 15%,rgba(16,30,53,.55))}.scroll-cue{display:none}}
+</style>
+<section class="hero" id="inicio">
+ <img src="img/hero.jpg" alt="Interior residencial reformado con salón, comedor y acabados de alta gama" fetchpriority="high">
+ <span class="frame" aria-hidden="true"></span>
+ <div class="wrap">
+  <div class="kick" style="color:var(--gold)">Reformas y soluciones para tu hogar</div>
+  <h1>Tu proyecto merece a los <em>profesionales adecuados.</em></h1>
+  <p class="lead">En ARKON conectamos tus necesidades de reforma con profesionales y empresas especializadas. Analizamos tu proyecto y te ayudamos a encontrar la solución adecuada.</p>
+  <div class="cta"><a class="btn" href="#contacto">Solicitar asesoramiento</a><a class="btn ghost" href="#servicios">Descubrir servicios</a></div>
+  <p class="tag">Una nueva forma de encontrar profesionales para transformar tu hogar.</p>
+ </div>
+ <span class="scroll-cue" aria-hidden="true"></span>
+</section>
+
+<!-- ===== PRESENTACIÓN ===== -->
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:center}
+.intro .txt p{color:#3a465a;max-width:560px}
+.intro h2{margin-bottom:30px}
+.stackimg{position:relative;padding:0 0 18% 14%}
+.stackimg .a{aspect-ratio:4/5;object-fit:cover;width:100%}
+.stackimg .b{position:absolute;left:0;bottom:0;width:48%;aspect-ratio:1;object-fit:cover;border:10px solid var(--ivory)}
+.stackimg::before{content:"";position:absolute;top:-22px;right:-22px;width:46%;height:46%;border-top:1px solid var(--gold);border-right:1px solid var(--gold)}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(64px,8vw,104px);border-top:1px solid var(--line)}
+.pillar{padding:34px 34px 6px 0;position:relative}
+.pillar+.pillar{padding-left:34px;border-left:1px solid var(--line)}
+.pillar svg{width:42px;height:42px;stroke:var(--gold);fill:none;stroke-width:1.2;margin-bottom:22px}
+.pillar h3{font-size:27px;margin-bottom:10px}
+.pillar p{color:#4f5a6b;font-size:15.5px}
+@media(max-width:900px){.intro{grid-template-columns:1fr}.stackimg{max-width:520px}.pillars{grid-template-columns:1fr}.pillar,.pillar+.pillar{padding:28px 0 4px;border-left:0;border-top:1px solid var(--line)}.pillars{border-top:0}}
+</style>
+<section class="band" id="arkon">
+ <div class="wrap">
+  <div class="intro">
+   <div class="txt rv">
+    <div class="kick">Qué es ARKON</div>
+    <h2>Más que encontrar un profesional, se trata de elegir bien.</h2>
+    <p>Buscar a alguien para una reforma suele significar llamadas sin respuesta, presupuestos que no llegan y la duda de si esa persona tiene la experiencia o la disponibilidad que tu proyecto necesita.</p>
+    <p>ARKON simplifica ese proceso. Escuchamos lo que quieres hacer, recogemos la información esencial de tu vivienda y la trasladamos a profesionales y empresas especializadas que encajan con el trabajo y están disponibles para atenderlo.</p>
+    <p>Nuestra labor es la gestión comercial: entender, seleccionar y poner en contacto. Tú decides con quién trabajar, con toda la información sobre la mesa.</p>
+   </div>
+   <div class="stackimg rv">
+    <img class="a" src="img/parciales.jpg" alt="Estancia luminosa durante la renovación de puertas y ventanas" loading="lazy">
+    <img class="b" src="img/pintura.jpg" alt="Profesional realizando acabados de pintura" loading="lazy">
+   </div>
+  </div>
+  <div class="pillars">
+   <div class="pillar rv"><svg viewBox="0 0 48 48"><circle cx="24" cy="16" r="8"/><path d="M8 42c2-9 8-14 16-14s14 5 16 14"/><path d="M36 8h8M40 4v8"/></svg><h3>Atención personalizada</h3><p>Una persona de referencia que entiende tu proyecto y te acompaña desde la primera conversación.</p></div>
+   <div class="pillar rv"><svg viewBox="0 0 48 48"><path d="M6 42V18l12-8v32M18 42V6l14 8v28M32 42V20l10 5v17"/><path d="M2 42h44"/></svg><h3>Profesionales especializados</h3><p>Colaboradores seleccionados según la especialidad, la zona y las características de cada trabajo.</p></div>
+   <div class="pillar rv"><svg viewBox="0 0 48 48"><path d="M6 24h10l5-12 6 24 5-12h10"/><circle cx="24" cy="24" r="20"/></svg><h3>Seguimiento del proceso</h3><p>Comprobamos que el contacto se produce y conocemos tu experiencia para mejorar cada conexión.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== SERVICIOS ===== -->
+<style>
+.sv{background:var(--white)}
+.svhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:40px;align-items:end;margin-bottom:clamp(44px,6vw,72px)}
+.svhead p{color:#4f5a6b;margin:0}
+.svgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.4vw,34px)}
+.svc{position:relative;display:flex;flex-direction:column;background:var(--ivory);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.svc:hover{transform:translateY(-6px);box-shadow:0 26px 50px -28px rgba(16,30,53,.45)}
+.svc .ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--navy)}
+.svc .ph img,.svc .ph svg{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.svc:hover .ph img{transform:scale(1.06)}
+.svc .ph::after{content:"";position:absolute;inset:14px;border:1px solid rgba(196,164,106,0);transition:border-color .5s}
+.svc:hover .ph::after{border-color:rgba(196,164,106,.75)}
+.svc .bd{padding:28px 30px 30px;display:flex;flex-direction:column;flex:1}
+.svc h3{font-size:30px;margin-bottom:10px}
+.svc p{color:#4f5a6b;font-size:15.5px;flex:1}
+.svc .lk{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;background:none;border:0;border-bottom:1px solid var(--gold);padding:10px 0;min-height:44px;font:600 12.5px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);cursor:pointer}
+.svc .lk span{transition:transform .35s}.svc .lk:hover span{transform:translateX(6px)}
+.svc.new .ph::before{content:"Nueva especialidad";position:absolute;z-index:2;top:14px;left:14px;background:var(--gold);color:var(--navy);font-size:12px;font-weight:600;padding:6px 10px}
+@media(max-width:760px){.svhead,.svgrid{grid-template-columns:1fr}}
+</style>
+<section class="band sv" id="servicios">
+ <div class="wrap">
+  <div class="svhead rv">
+   <div><div class="kick">Servicios</div><h2>Especialidades con las que te ayudamos a encontrar profesional.</h2></div>
+   <p>Cada categoría responde a una red de colaboradores con experiencia en ese tipo de trabajo. Cuéntanos tu caso y te pondremos en contacto con el perfil adecuado.</p>
+  </div>
+  <div class="svgrid" id="svgrid"></div>
+ </div>
+</section>
+
+<!-- ===== CÓMO TRABAJAMOS ===== -->
+<style>
+.pr{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.pr::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(196,164,106,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(196,164,106,.06) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(180deg,#000,transparent 80%)}
+.pr .wrap{position:relative}
+.pr .kick{color:var(--gold)}
+.pr h2{max-width:16ch;margin-bottom:clamp(48px,6vw,76px)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(196,164,106,.35)}
+.step{padding:34px 34px 40px 0;border-bottom:1px solid rgba(255,255,255,.1);position:relative}
+.step:not(:nth-child(3n+1)){padding-left:34px;border-left:1px solid rgba(255,255,255,.1)}
+.step .n{font:500 54px/1 "Cormorant Garamond",serif;color:var(--gold);display:block;margin-bottom:20px}
+.step h3{font:600 15px/1.35 Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.step p{color:rgba(255,255,255,.72);font-size:15.5px;margin:0}
+.step::after{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--gold);transition:width 1.1s .2s}
+.step.in::after{width:100%}
+.note{display:flex;gap:18px;align-items:flex-start;margin-top:48px;padding:24px 28px;border:1px solid rgba(196,164,106,.4);max-width:820px}
+.note svg{flex:none;width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:1.3}
+.note p{margin:0;color:rgba(255,255,255,.86)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step:not(:nth-child(3n+1)){padding-left:0;border-left:0}.step:nth-child(even){padding-left:28px;border-left:1px solid rgba(255,255,255,.1)}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}.step:nth-child(even){padding-left:0;border-left:0}}
+</style>
+<section class="band pr" id="proceso">
+ <div class="wrap">
+  <div class="kick">Cómo trabajamos</div>
+  <h2 class="rv">Un proceso sencillo. Una conexión adecuada.</h2>
+  <div class="steps">
+   <div class="step rv"><span class="n">01</span><h3>Nos cuentas tu proyecto</h3><p>Contactas con ARKON y nos explicas qué necesitas, con tus palabras.</p></div>
+   <div class="step rv"><span class="n">02</span><h3>Analizamos tus necesidades</h3><p>Recopilamos ubicación, fotografías, dimensiones aproximadas, presupuesto y plazos.</p></div>
+   <div class="step rv"><span class="n">03</span><h3>Buscamos el perfil adecuado</h3><p>Identificamos profesionales colaboradores que encajan con las características del proyecto.</p></div>
+   <div class="step rv"><span class="n">04</span><h3>Facilitamos el contacto</h3><p>Ponemos en comunicación al cliente con el profesional seleccionado.</p></div>
+   <div class="step rv"><span class="n">05</span><h3>Recibes tu propuesta</h3><p>El profesional puede visitar el inmueble y preparar su presupuesto.</p></div>
+   <div class="step rv"><span class="n">06</span><h3>Seguimiento</h3><p>ARKON realiza un seguimiento comercial para conocer tu experiencia.</p></div>
+  </div>
+  <div class="note rv"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M16 14v9M16 9.5v.5"/></svg><p><strong>Transparencia ante todo.</strong> ARKON no ejecuta las obras. La contratación de los trabajos se formaliza directamente entre el cliente y el profesional o empresa correspondiente.</p></div>
+ </div>
+</section>
+
+<!-- ===== PROFESIONALES ===== -->
+<style>
+.pf{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(40px,6vw,96px);align-items:start}
+.pf .ph{position:relative}
+.pf .ph img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.pf .ph::after{content:"";position:absolute;left:-18px;bottom:-18px;width:55%;height:40%;border-left:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+.pf ul{list-style:none;padding:0;margin:28px 0 34px;display:grid;gap:0}
+.pf li{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);color:#3a465a}
+.pf li svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.6;margin-top:3px}
+.pf li b{color:var(--navy);font-weight:600}
+@media(max-width:900px){.pf{grid-template-columns:1fr}.pf .ph{max-width:520px}}
+</style>
+<section class="band" id="profesionales">
+ <div class="wrap pf">
+  <div class="ph rv"><img src="img/ventana.jpg" alt="Profesional instalando una ventana durante una reforma" loading="lazy"></div>
+  <div class="rv">
+   <div class="kick">Profesionales</div>
+   <h2>¿Eres profesional de las reformas? Trabajemos juntos.</h2>
+   <p style="color:#3a465a;margin-top:26px">Buscamos empresas y autónomos serios que quieran recibir solicitudes de clientes bien definidas, con la información necesaria para valorar el trabajo antes de la primera visita.</p>
+   <ul>
+    <li><svg viewBox="0 0 20 20"><path d="M3 10.5l4.5 4.5L17 5"/></svg><span><b>Solicitudes cualificadas.</b> Recibes proyectos con ubicación, fotografías, medidas aproximadas, presupuesto orientativo y plazos.</span></li>
+    <li><svg viewBox="0 0 20 20"><path d="M3 10.5l4.5 4.5L17 5"/></svg><span><b>Según tu especialidad y zona.</b> Sólo te proponemos trabajos que encajan con lo que haces y dónde lo haces.</span></li>
+    <li><svg viewBox="0 0 20 20"><path d="M3 10.5l4.5 4.5L17 5"/></svg><span><b>Tu relación con el cliente.</b> Presupuestas, contratas y ejecutas directamente con él, con total autonomía.</span></li>
+   </ul>
+   <button class="btn dark" id="openPro" type="button">Quiero colaborar con ARKON</button>
+  </div>
+ </div>
+</section>
+
+<!-- ===== PROYECTOS ===== -->
+<style>
+.pj{background:var(--white)}
+.pjhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
+.flt{display:flex;flex-wrap:wrap;gap:8px}
+.flt button{min-height:44px;padding:0 18px;border:1px solid var(--line);background:none;font:500 14px Manrope,sans-serif;color:var(--navy);cursor:pointer;transition:all .3s}
+.flt button:hover{border-color:var(--gold)}
+.flt button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,230px);gap:14px}
+.gal figure{margin:0;position:relative;overflow:hidden;cursor:zoom-in;background:var(--navy)}
+.gal figure.w{grid-column:span 2}.gal figure.t{grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),opacity .5s}
+.gal figure:hover img{transform:scale(1.05);opacity:.82}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;color:#fff;font-size:14px;background:linear-gradient(transparent,rgba(16,30,53,.85));transform:translateY(8px);opacity:0;transition:all .45s}
+.gal figure:hover figcaption,.gal figure:focus-visible figcaption{opacity:1;transform:none}
+.gal figcaption b{display:block;font:500 21px/1.1 "Cormorant Garamond",serif}
+.gal figure.hide{display:none}
+.disc{margin-top:22px;font-size:13px;color:var(--grey)}
+.lb{position:fixed;inset:0;z-index:80;background:rgba(10,19,34,.94);display:none;align-items:center;justify-content:center;padding:60px 16px}
+.lb.open{display:flex}
+.lb img{max-height:82vh;width:auto;max-width:100%}
+.lb p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;margin:0;font-family:"Cormorant Garamond",serif;font-size:21px}
+.lb button{position:absolute;width:48px;height:48px;border:1px solid rgba(196,164,106,.6);background:none;color:#fff;font-size:22px;cursor:pointer}
+.lb .x{top:16px;right:16px}.lb .pv{left:16px;top:50%}.lb .nx{right:16px;top:50%}
+@media(max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px}.gal figure.w{grid-column:span 2}.gal figcaption{opacity:1;transform:none}}
+</style>
+<section class="band pj" id="proyectos">
+ <div class="wrap">
+  <div class="pjhead">
+   <div class="rv"><div class="kick">Proyectos y transformaciones</div><h2>Espacios que cambian de vida.</h2></div>
+   <div class="flt" role="group" aria-label="Filtrar galería" id="flt"></div>
+  </div>
+  <div class="gal rv" id="gal"></div>
+  <p class="disc">Imágenes ilustrativas de trabajos de reforma. La galería se irá completando con proyectos realizados por profesionales de la red ARKON.</p>
+ </div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada"><button class="x" aria-label="Cerrar">×</button><button class="pv" aria-label="Anterior">‹</button><img alt=""><button class="nx" aria-label="Siguiente">›</button><p></p></div>
+
+<!-- ===== CONTACTO ===== -->
+<style>
+.ct{background:var(--navy2);color:#fff}
+.ctg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,96px)}
+.ct .kick{color:var(--gold)}
+.ct .side p{color:rgba(255,255,255,.75)}
+.info{margin-top:36px;border-top:1px solid rgba(196,164,106,.3)}
+.info div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px}
+.info span{color:var(--gold);font-size:13px;font-weight:600}
+.info em{color:rgba(255,255,255,.5);font-style:normal}
+form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 22px;background:var(--navy);padding:clamp(24px,4vw,48px);border-top:2px solid var(--gold)}
+.fl{display:flex;flex-direction:column;gap:8px}
+.fl.full{grid-column:1/-1}
+.fl label{font-size:13px;font-weight:600;color:rgba(255,255,255,.8)}
+.fl input,.fl select,.fl textarea{font:16px Manrope,sans-serif;color:#fff;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.3);padding:12px 2px;min-height:48px;border-radius:0;transition:border-color .3s}
+.fl select{appearance:none;background:linear-gradient(45deg,transparent 50%,var(--gold) 50%) right 8px center/7px 7px no-repeat,transparent;cursor:pointer}
+.fl select option{color:var(--navy)}
+.fl textarea{min-height:110px;resize:vertical}
+.fl input:focus,.fl select:focus,.fl textarea:focus{outline:0;border-color:var(--gold)}
+.fl .err{font-size:13px;color:#f0b9a5;min-height:0}
+.fl.bad input,.fl.bad select,.fl.bad textarea{border-color:#e39a80}
+.drop{display:flex;flex-wrap:wrap;align-items:center;gap:14px;border:1px dashed rgba(196,164,106,.55);padding:16px;cursor:pointer;font-size:14px;color:rgba(255,255,255,.75);min-height:64px}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop:hover{border-color:var(--gold)}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}
+.thumbs img{width:54px;height:54px;object-fit:cover}
+.chk{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:14px;color:rgba(255,255,255,.75);align-items:start}
+.chk input{width:20px;height:20px;accent-color:var(--gold);margin:2px 0 0}
+.ok{grid-column:1/-1;display:none;padding:22px;border:1px solid var(--gold)}
+.ok.show{display:block}
+.ok h3{font-size:28px;color:var(--gold);margin-bottom:8px}
+.ok p{margin:0;color:rgba(255,255,255,.8)}
+@media(max-width:900px){.ctg{grid-template-columns:1fr}}
+@media(max-width:560px){form.f{grid-template-columns:1fr}}
+</style>
+<section class="band ct" id="contacto">
+ <div class="wrap ctg">
+  <div class="side rv">
+   <div class="kick">Contacto</div>
+   <h2>Cuéntanos tu proyecto.</h2>
+   <p style="margin-top:24px">Cuanta más información compartas, mejor podremos identificar al profesional adecuado. Te responderemos para completar los detalles y explicarte los siguientes pasos.</p>
+   <div class="info">
+    <div><span>Teléfono</span><em>Pendiente de añadir</em></div>
+    <div><span>Email</span><em>Pendiente de añadir</em></div>
+    <div><span>Zona</span><em>Pendiente de añadir</em></div>
+    <div><span>Modelo</span>Intermediación y gestión comercial de proyectos de reforma.</div>
+   </div>
+  </div>
+  <form class="f rv" id="form" novalidate>
+   <div class="fl"><label for="fn">Nombre y apellidos</label><input id="fn" name="nombre" autocomplete="name" required><span class="err"></span></div>
+   <div class="fl"><label for="ft">Teléfono</label><input id="ft" name="telefono" type="tel" autocomplete="tel" required><span class="err"></span></div>
+   <div class="fl"><label for="fe">Email</label><input id="fe" name="email" type="email" autocomplete="email" required><span class="err"></span></div>
+   <div class="fl"><label for="fu">Localidad o código postal</label><input id="fu" name="ubicacion" autocomplete="postal-code" required><span class="err"></span></div>
+   <div class="fl full"><label for="fs">Tipo de servicio</label><select id="fs" name="servicio" required></select><span class="err"></span></div>
+   <div class="fl"><label for="fb">Presupuesto orientativo</label><select id="fb" name="presupuesto"><option value="">Prefiero no indicarlo</option><option>Menos de 3.000 €</option><option>3.000 – 10.000 €</option><option>10.000 – 25.000 €</option><option>25.000 – 60.000 €</option><option>Más de 60.000 €</option></select></div>
+   <div class="fl"><label for="fp">¿Cuándo te gustaría empezar?</label><select id="fp" name="plazo"><option>Lo antes posible</option><option>En 1 – 3 meses</option><option>En 3 – 6 meses</option><option>Sólo estoy valorando opciones</option></select></div>
+   <div class="fl full"><label for="fd">Describe tu proyecto</label><textarea id="fd" name="descripcion" placeholder="Estancias, medidas aproximadas, estado actual, qué te gustaría conseguir…" required></textarea><span class="err"></span></div>
+   <div class="fl full"><label class="drop" for="ff"><input id="ff" type="file" accept="image/*" multiple><span id="fftxt">Añadir fotografías del espacio (opcional)</span><span class="thumbs" id="thumbs"></span></label></div>
+   <div class="fl full"><label class="chk"><input type="checkbox" id="fc" required><span>He leído y acepto la política de privacidad. Entiendo que ARKON facilita el contacto con profesionales y que la contratación se realiza directamente con ellos.</span></label><span class="err"></span></div>
+   <div class="fl full"><button class="btn" type="submit">Enviar solicitud</button></div>
+   <div class="ok" id="ok" role="status"><h3>Solicitud recibida.</h3><p>Gracias. Revisaremos tu proyecto y nos pondremos en contacto contigo para continuar.</p></div>
+  </form>
+ </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<style>
+.ft{background:var(--navy);color:rgba(255,255,255,.7);padding:72px 0 28px;font-size:14.5px}
+.ftg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,.7fr));gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(196,164,106,.25)}
+.ft .brand img{height:58px}
+.ft .slogan{font:italic 500 23px/1.3 "Cormorant Garamond",serif;color:#fff;max-width:360px;margin:26px 0 0}
+.ft h4{margin:0 0 16px;color:var(--gold);font-size:13px;font-weight:600}
+.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ft a{text-decoration:none}.ft a:hover{color:var(--gold)}
+.ftb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:24px;font-size:13px}
+.ftb p{margin:0;max-width:640px}
+.ftb button{background:none;border:0;color:rgba(255,255,255,.55);font:13px Manrope,sans-serif;cursor:pointer;min-height:44px;padding:0}
+.ftb button:hover{color:var(--gold)}
+@media(max-width:760px){.ftg{grid-template-columns:1fr 1fr}.ftg>div:first-child{grid-column:1/-1}}
+</style>
+<footer class="ft">
+ <div class="wrap">
+  <div class="ftg">
+   <div><a class="brand" href="#inicio"><img src="img/logo.png" alt=""><span><b>ARKON</b><small>CONSTRUCCIONES</small></span></a><p class="slogan">Conectamos tus proyectos con los profesionales adecuados.</p></div>
+   <div><h4>Navegación</h4><ul><li><a href="#servicios">Servicios</a></li><li><a href="#proceso">Cómo trabajamos</a></li><li><a href="#profesionales">Profesionales</a></li><li><a href="#proyectos">Proyectos</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+   <div><h4>Legal</h4><ul><li><a href="#contacto">Aviso legal</a></li><li><a href="#contacto">Política de privacidad</a></li><li><a href="#contacto">Política de cookies</a></li></ul></div>
+  </div>
+  <div class="ftb"><p>© <span id="yr"></span> ARKON Construcciones · Reformas y soluciones para tu hogar. ARKON actúa como intermediario comercial y no ejecuta obras; los trabajos se contratan directamente con el profesional o empresa seleccionada.</p><button id="openAdmin" type="button">Acceso administración</button></div>
+ </div>
+</footer>
+
+<!-- ===== MODALES: profesionales y administración ===== -->
+<style>
+.md{position:fixed;inset:0;z-index:90;background:rgba(10,19,34,.7);display:none;align-items:flex-start;justify-content:center;padding:clamp(12px,5vh,60px) 12px;overflow-y:auto}
+.md.open{display:flex}
+.mdc{background:var(--ivory);width:min(760px,100%);position:relative;padding:clamp(24px,4vw,44px);border-top:2px solid var(--gold);animation:up .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+.mdc h2{font-size:clamp(30px,4vw,40px);margin-bottom:8px}
+.mdc .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--navy)}
+.mdc .fl label{color:var(--navy)}
+.mdc .fl input,.mdc .fl select,.mdc .fl textarea{color:var(--navy);border-color:rgba(16,30,53,.25)}
+.mdc form.f{background:none;padding:0;border:0;margin-top:22px}
+.mdc .ok{border-color:var(--gold)}.mdc .ok p{color:#3a465a}
+.mdc .chk{color:#3a465a}
+.tabs{display:flex;gap:6px;margin:22px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 16px;border:0;background:none;font:600 14px Manrope,sans-serif;color:var(--grey);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--navy);border-color:var(--gold)}
+.cat{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.cat b{font-weight:600}.cat small{display:block;color:var(--grey);font-size:13px}
+.sw{position:relative;width:52px;height:30px;flex:none}
+.sw input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;z-index:1}
+.sw i{position:absolute;inset:0;background:#cfd2d8;transition:background .3s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;background:#fff;transition:transform .3s}
+.sw input:checked+i{background:var(--navy)}.sw input:checked+i::after{transform:translateX(22px);background:var(--gold)}
+.sw input:focus-visible+i{outline:2px solid var(--gold);outline-offset:2px}
+.row{padding:16px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.row header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.row p{margin:6px 0 0;color:#3a465a}
+.row button{background:none;border:0;color:#a0533c;cursor:pointer;font:13px Manrope,sans-serif;min-height:36px}
+.empty{color:var(--grey);padding:22px 0}
+.pin{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.pin .fl{flex:1}
+.hint{font-size:13px;color:var(--grey);margin-top:14px}
+</style>
+<div class="md" id="proMd" role="dialog" aria-modal="true" aria-labelledby="proT"><div class="mdc">
+ <button class="x" data-close aria-label="Cerrar">×</button>
+ <div class="kick">Red de colaboradores</div><h2 id="proT">Únete a la red ARKON</h2>
+ <p style="color:#3a465a">Déjanos tus datos y te contactaremos para conocer tu empresa y tu forma de trabajar.</p>
+ <form class="f" id="proForm" novalidate>
+  <div class="fl"><label for="pn">Nombre o empresa</label><input id="pn" required><span class="err"></span></div>
+  <div class="fl"><label for="pt">Teléfono</label><input id="pt" type="tel" required><span class="err"></span></div>
+  <div class="fl"><label for="pe">Email</label><input id="pe" type="email" required><span class="err"></span></div>
+  <div class="fl"><label for="pz">Zona de trabajo</label><input id="pz" required><span class="err"></span></div>
+  <div class="fl full"><label for="ps">Especialidad principal</label><select id="ps" required></select><span class="err"></span></div>
+  <div class="fl full"><label for="pd">Experiencia y equipo (opcional)</label><textarea id="pd" placeholder="Años de actividad, tamaño del equipo, tipo de trabajos que realizas…"></textarea></div>
+  <div class="fl full"><button class="btn dark" type="submit">Enviar candidatura</button></div>
+  <div class="ok" id="proOk" role="status"><h3>Candidatura recibida.</h3><p>Gracias por tu interés. Te contactaremos para conocerte mejor.</p></div>
+ </form>
+</div></div>
+
+<div class="md" id="admMd" role="dialog" aria-modal="true" aria-labelledby="admT"><div class="mdc">
+ <button class="x" data-close aria-label="Cerrar">×</button>
+ <div class="kick">Panel de administración</div><h2 id="admT">ARKON · Gestión</h2>
+ <div id="admLock">
+  <p style="color:#3a465a">Introduce el código de acceso. Código de demostración: <b>arkon</b></p>
+  <form class="pin" id="pinForm"><div class="fl"><label for="pinIn">Código</label><input id="pinIn" type="password" autocomplete="off"><span class="err"></span></div><button class="btn dark" type="submit">Entrar</button></form>
+ </div>
+ <div id="admBody" hidden>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="cats">Categorías</button><button role="tab" aria-selected="false" data-tab="leads">Solicitudes <span id="nL"></span></button><button role="tab" aria-selected="false" data-tab="pros">Profesionales <span id="nP"></span></button></div>
+  <div data-pane="cats"><p style="color:#3a465a;margin:0 0 6px">Activa una especialidad cuando la red de colaboradores esté preparada. Se mostrará al instante en Servicios y en los formularios.</p><div id="catList"></div></div>
+  <div data-pane="leads" hidden><div id="leadList"></div></div>
+  <div data-pane="pros" hidden><div id="proList"></div></div>
+  <p class="hint">Versión de demostración: los cambios y solicitudes se guardan en este navegador. En producción, este panel se conecta a la base de datos del servidor.</p>
+ </div>
+</div></div>
+
+<script>
+{
+const IMG = n => 'img/' + n;
+const ART = {
+ kitchen:'<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#101E35"/><g fill="none" stroke="#C4A46A" stroke-width="1.2"><path d="M40 210h320M60 210v-70h280v70M60 160h280M100 140v-60h70v60M230 140V70M230 70h80v70M260 90h20"/><path d="M180 40c0 18 40 18 40 0M200 22v18"/><circle cx="135" cy="185" r="6"/><circle cx="270" cy="185" r="6"/><path d="M200 140v70" opacity=".5"/></g><g stroke="#C4A46A" stroke-width=".5" opacity=".25"><path d="M0 230h400M30 0v250M370 0v250"/></g></svg>',
+ floor:'<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#192B46"/><g fill="none" stroke="#C4A46A" stroke-width="1"><path d="M0 250L140 120h120l140 130M70 185h260M105 152h190M200 120v130M150 120l-60 130M250 120l60 130"/></g></svg>',
+ facade:'<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#101E35"/><g fill="none" stroke="#C4A46A" stroke-width="1.1"><path d="M70 220V100l130-60 130 60v120M50 220h300M110 120h40v40h-40zM250 120h40v40h-40zM175 220v-60h50v60"/></g></svg>'
+};
+const CATS = [
+ {id:'banos',t:'Baños y cocinas',d:'Reformas y renovaciones de los espacios esenciales del hogar: distribución, revestimientos, mobiliario y equipamiento.',img:null,art:'kitchen',on:true,base:true},
+ {id:'pintura',t:'Pintura y decoración',d:'Renovación de paredes, techos, acabados y espacios interiores para cambiar la percepción de toda la vivienda.',img:'pintura.jpg',on:true,base:true},
+ {id:'parciales',t:'Reformas parciales',d:'Renovación de estancias, redistribución de espacios, carpintería y mejoras específicas sin intervenir toda la casa.',img:'parciales.jpg',on:true,base:true},
+ {id:'integrales',t:'Reformas integrales',d:'Proyectos de renovación completa de viviendas y espacios, coordinados por profesionales con capacidad para abordarlos.',img:'hero.jpg',on:true,base:true},
+ {id:'suelos',t:'Suelos y alicatados',d:'Pavimentos, revestimientos cerámicos, tarima y alicatados para interiores y zonas húmedas.',img:null,art:'floor',on:false},
+ {id:'pladur',t:'Pladur y falsos techos',d:'Tabiquería seca, trasdosados, falsos techos e integración de iluminación.',img:'pladur.jpg',on:false},
+ {id:'instal',t:'Electricidad y fontanería',d:'Renovación de instalaciones eléctricas y de fontanería, puntos de luz, cuadros y tomas de agua.',img:'electricidad.jpg',on:false},
+ {id:'fachadas',t:'Fachadas y tejados',d:'Rehabilitación de fachadas, cubiertas, impermeabilizaciones y elementos exteriores.',img:null,art:'facade',on:false}
+];
+const GAL = [
+ {s:'hero.jpg',t:'Salón comedor abierto',c:'Acabados',k:'w t'},
+ {s:'parciales.jpg',t:'Renovación de carpintería',c:'En proceso',k:'t'},
+ {s:'pintura.jpg',t:'Acabado de paredes',c:'Pintura',k:''},
+ {s:'spray.jpg',t:'Pintura de estancias',c:'Pintura',k:''},
+ {s:'ventana.jpg',t:'Sustitución de ventanas',c:'En proceso',k:'w'},
+ {s:'pladur.jpg',t:'Preparación de superficies',c:'Pintura',k:''},
+ {s:'electricidad.jpg',t:'Revisión de instalaciones',c:'En proceso',k:''}
+];
+const store = {
+ get(k,d){try{const v=localStorage.getItem('arkon_'+k);return v?JSON.parse(v):d}catch(e){return d}},
+ set(k,v){try{localStorage.setItem('arkon_'+k,JSON.stringify(v))}catch(e){}}
+};
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+let state = store.get('cats', null);
+const isOn = c => state && c.id in state ? state[c.id] : c.on;
+const active = () => CATS.filter(isOn);
+
+/* Servicios */
+function renderServices(){
+ $('#svgrid').innerHTML = active().map(c => `<article class="svc rv in${c.base?'':' new'}">
+  <div class="ph">${c.img?`<img src="${IMG(c.img)}" alt="${esc(c.t)}" loading="lazy">`:ART[c.art]}</div>
+  <div class="bd"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p><button class="lk" type="button" data-svc="${c.id}">Solicitar asesoramiento <span>→</span></button></div></article>`).join('');
+ const opts = '<option value="">Selecciona una opción</option>' + active().map(c=>`<option value="${c.id}">${esc(c.t)}</option>`).join('') + '<option value="otro">Otro / no lo tengo claro</option>';
+ $('#fs').innerHTML = opts; $('#ps').innerHTML = opts;
+}
+document.addEventListener('click', e => {
+ const b = e.target.closest('[data-svc]'); if(!b) return;
+ $('#fs').value = b.dataset.svc; $('#contacto').scrollIntoView({behavior:'smooth'}); setTimeout(()=>$('#fn').focus({preventScroll:true}),700);
+});
+
+/* Header */
+const hd = $('#hd');
+const onScroll = () => hd.classList.toggle('solid', scrollY > 40 || document.body.classList.contains('menu-open'));
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+$('#burger').addEventListener('click', () => { const o = document.body.classList.toggle('menu-open'); $('#burger').setAttribute('aria-expanded', o); onScroll(); });
+$$('#mnav a').forEach(a => a.addEventListener('click', () => { document.body.classList.remove('menu-open'); $('#burger').setAttribute('aria-expanded', false); onScroll(); }));
+const secs = ['inicio','servicios','proceso','profesionales','proyectos','contacto'].map(id=>document.getElementById(id));
+const navObs = new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting) $$('.nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#'+en.target.id)); }), {rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s => navObs.observe(s));
+
+/* Reveal */
+const rvObs = new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); rvObs.unobserve(en.target); } }), {threshold:.14});
+$$('.rv').forEach((el,i) => { if(el.classList.contains('step')) el.style.transitionDelay = (i%3)*120+'ms'; rvObs.observe(el); });
+
+/* Galería + lightbox */
+const cats = ['Todas', ...new Set(GAL.map(g=>g.c))];
+$('#flt').innerHTML = cats.map((c,i)=>`<button type="button" aria-pressed="${i===0}">${c}</button>`).join('');
+$('#gal').innerHTML = GAL.map((g,i)=>`<figure class="${g.k}" tabindex="0" data-i="${i}" data-c="${g.c}"><img src="${IMG(g.s)}" alt="${esc(g.t)}" loading="lazy"><figcaption><b>${esc(g.t)}</b>${esc(g.c)}</figcaption></figure>`).join('');
+$('#flt').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return;
+ $$('#flt button').forEach(x=>x.setAttribute('aria-pressed', x===b));
+ $$('#gal figure').forEach(f => f.classList.toggle('hide', b.textContent!=='Todas' && f.dataset.c!==b.textContent)); });
+const lb = $('#lb'); let li = 0;
+const vis = () => $$('#gal figure:not(.hide)').map(f=>+f.dataset.i);
+const show = i => { li = i; const g = GAL[i]; lb.querySelector('img').src = IMG(g.s); lb.querySelector('img').alt = g.t; lb.querySelector('p').textContent = g.t; };
+const step = d => { const v = vis(); show(v[(v.indexOf(li)+d+v.length)%v.length]); };
+$('#gal').addEventListener('click', e => { const f=e.target.closest('figure'); if(f){ show(+f.dataset.i); lb.classList.add('open'); lb.querySelector('.x').focus(); } });
+$('#gal').addEventListener('keydown', e => { if(e.key==='Enter' && e.target.matches('figure')) e.target.click(); });
+lb.addEventListener('click', e => { if(e.target===lb || e.target.closest('.x')) lb.classList.remove('open'); else if(e.target.closest('.pv')) step(-1); else if(e.target.closest('.nx')) step(1); });
+
+/* Validación genérica */
+function validate(form){
+ let ok = true;
+ form.querySelectorAll('[required]').forEach(el => {
+  const fl = el.closest('.fl'), err = fl.querySelector('.err'); let m = '';
+  if(el.type==='checkbox'){ if(!el.checked) m='Necesitamos tu conformidad para continuar.'; }
+  else if(!el.value.trim()) m='Este campo es obligatorio.';
+  else if(el.type==='email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value)) m='Revisa el formato del email.';
+  else if(el.type==='tel' && el.value.replace(/\D/g,'').length<9) m='Introduce un teléfono válido.';
+  fl.classList.toggle('bad', !!m); if(err) err.textContent = m; if(m && ok){ ok=false; el.focus(); }
+ });
+ return ok;
+}
+const today = () => { const d=new Date(); return d.toLocaleDateString('es-ES')+' '+d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}); };
+const catName = id => (CATS.find(c=>c.id===id)||{t:'Otro'}).t;
+
+/* Fotos */
+let photos = 0;
+$('#ff').addEventListener('change', e => {
+ const fs = [...e.target.files].slice(0,8); photos = fs.length;
+ $('#fftxt').textContent = fs.length ? fs.length + (fs.length>1?' fotografías añadidas':' fotografía añadida') : 'Añadir fotografías del espacio (opcional)';
+ const th = $('#thumbs'); th.textContent = '';
+ fs.forEach(f => { const im = document.createElement('img'); im.alt=''; im.src = URL.createObjectURL(f); th.appendChild(im); });
+});
+
+$('#form').addEventListener('submit', e => {
+ e.preventDefault(); const f = e.target; if(!validate(f)) return;
+ const v = Object.fromEntries(new FormData(f));
+ const leads = store.get('leads', []); leads.unshift({...v, servicio:catName(v.servicio), fotos:photos, fecha:today()}); store.set('leads', leads);
+ f.reset(); photos = 0; $('#thumbs').textContent=''; $('#fftxt').textContent='Añadir fotografías del espacio (opcional)';
+ $('#ok').classList.add('show'); $('#ok').scrollIntoView({behavior:'smooth',block:'center'}); renderAdmin();
+});
+$('#proForm').addEventListener('submit', e => {
+ e.preventDefault(); const f = e.target; if(!validate(f)) return;
+ const pros = store.get('pros', []);
+ pros.unshift({nombre:$('#pn').value, telefono:$('#pt').value, email:$('#pe').value, zona:$('#pz').value, esp:catName($('#ps').value), exp:$('#pd').value, fecha:today()});
+ store.set('pros', pros); f.reset(); $('#proOk').classList.add('show'); renderAdmin();
+});
+['#form','#proForm'].forEach(s => $(s).addEventListener('input', e => { const fl=e.target.closest('.fl'); if(fl&&fl.classList.contains('bad')){ fl.classList.remove('bad'); const er=fl.querySelector('.err'); if(er) er.textContent=''; } }));
+
+/* Modales */
+const openMd = id => { const m=$(id); m.classList.add('open'); document.body.style.overflow='hidden'; setTimeout(()=>{ const t=m.querySelector('input:not([type=checkbox]),button.btn'); t&&t.focus(); },60); };
+const closeMd = m => { m.classList.remove('open'); document.body.style.overflow=''; };
+$('#openPro').addEventListener('click', () => { $('#proOk').classList.remove('show'); openMd('#proMd'); });
+$('#openAdmin').addEventListener('click', () => openMd('#admMd'));
+$$('.md').forEach(m => m.addEventListener('click', e => { if(e.target===m || e.target.closest('[data-close]')) closeMd(m); }));
+addEventListener('keydown', e => {
+ if(e.key==='Escape'){ $$('.md.open').forEach(closeMd); lb.classList.remove('open'); document.body.classList.remove('menu-open'); onScroll(); }
+ if(lb.classList.contains('open')){ if(e.key==='ArrowLeft') step(-1); if(e.key==='ArrowRight') step(1); }
+});
+
+/* Administración */
+$('#pinForm').addEventListener('submit', e => { e.preventDefault();
+ if($('#pinIn').value.trim().toLowerCase()==='arkon'){ $('#admLock').hidden=true; $('#admBody').hidden=false; renderAdmin(); }
+ else { const fl=$('#pinIn').closest('.fl'); fl.classList.add('bad'); fl.querySelector('.err').textContent='Código incorrecto.'; } });
+$$('.tabs button').forEach(b => b.addEventListener('click', () => {
+ $$('.tabs button').forEach(x=>x.setAttribute('aria-selected', x===b));
+ $$('[data-pane]').forEach(p => p.hidden = p.dataset.pane!==b.dataset.tab); }));
+function renderAdmin(){
+ $('#catList').innerHTML = CATS.map(c => `<div class="cat"><div><b>${esc(c.t)}</b><small>${c.base?'Categoría de lanzamiento':'Categoría adicional'} · ${isOn(c)?'Visible en la web':'Oculta'}</small></div><label class="sw"><input type="checkbox" data-cat="${c.id}" ${isOn(c)?'checked':''} aria-label="Mostrar ${esc(c.t)}"><i></i></label></div>`).join('');
+ const leads = store.get('leads', []), pros = store.get('pros', []);
+ $('#nL').textContent = leads.length ? '('+leads.length+')' : ''; $('#nP').textContent = pros.length ? '('+pros.length+')' : '';
+ $('#leadList').innerHTML = leads.length ? leads.map((l,i)=>`<div class="row"><header><b>${esc(l.nombre)} · ${esc(l.servicio)}</b><span>${esc(l.fecha)}</span></header><p>${esc(l.telefono)} · ${esc(l.email)} · ${esc(l.ubicacion)}</p><p>Presupuesto: ${esc(l.presupuesto||'No indicado')} · Inicio: ${esc(l.plazo)} · Fotos: ${esc(l.fotos)}</p><p>${esc(l.descripcion)}</p><button type="button" data-del="leads" data-i="${i}">Eliminar</button></div>`).join('') : '<p class="empty">Aún no hay solicitudes de clientes.</p>';
+ $('#proList').innerHTML = pros.length ? pros.map((p,i)=>`<div class="row"><header><b>${esc(p.nombre)} · ${esc(p.esp)}</b><span>${esc(p.fecha)}</span></header><p>${esc(p.telefono)} · ${esc(p.email)} · ${esc(p.zona)}</p>${p.exp?`<p>${esc(p.exp)}</p>`:''}<button type="button" data-del="pros" data-i="${i}">Eliminar</button></div>`).join('') : '<p class="empty">Aún no hay candidaturas de profesionales.</p>';
+}
+$('#admMd').addEventListener('change', e => { const c = e.target.dataset.cat; if(!c) return;
+ state = state || {}; state[c] = e.target.checked; store.set('cats', state); renderServices(); renderAdmin(); });
+$('#admMd').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if(!b) return;
+ const k=b.dataset.del, arr=store.get(k,[]); arr.splice(+b.dataset.i,1); store.set(k,arr); renderAdmin(); });
+
+$('#yr').textContent = new Date().getFullYear();
+renderServices();
+}
+</script>
+</body>
+</html>
